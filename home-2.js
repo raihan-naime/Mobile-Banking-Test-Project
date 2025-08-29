@@ -121,7 +121,7 @@ document
             </div>
             <div>
               <h1 class="text-[#525252] font-semibold">${data.name}</h1>
-              <p class="text-[#416584] text-sm">${data.data}</p>
+              <p class="text-[#416584] text-sm">${data.date}</p>
             </div>
           </div>
 

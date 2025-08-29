@@ -70,7 +70,7 @@
         >
           <div>
             <img class="mx-auto" src="./assets/wallet1.png" alt="" />
-            <h3 class="text-center text-[#525252]">Add Money</h3>
+            <h3 id="add-money-title" class="text-center btn-title text-[#525252]">Add Money</h3>
           </div>
         </div>
 
@@ -81,7 +81,7 @@
         >
           <div>
             <img class="mx-auto" src="./assets/send1.png" alt="" />
-            <h3 class="text-center text-[#525252]">Cash Out</h3>
+            <h3 id="cash-out-title" class="text-center btn-title text-[#525252]">Cash Out</h3>
           </div>
         </div>
 
@@ -92,7 +92,7 @@
         >
           <div>
             <img class="mx-auto" src="./assets/money1.png" alt="" />
-            <h3 class="text-center text-[#525252]">Transfer Money</h3>
+            <h3 id="transfer-money-title" class="text-center btn-title text-[#525252]">Transfer Money</h3>
           </div>
         </div>
 
@@ -103,7 +103,7 @@
         >
           <div>
             <img class="mx-auto" src="./assets/bonus1.png" alt="" />
-            <h3 class="text-center text-[#525252]">Get Bonus</h3>
+            <h3 id="get-bonus-title" class="text-center btn-title text-[#525252]">Get Bonus</h3>
           </div>
         </div>
 
@@ -114,7 +114,7 @@
         >
           <div>
             <img class="mx-auto" src="./assets/purse1.png" alt="" />
-            <h3 class="text-center text-[#525252]">Pay Bill</h3>
+            <h3 id="pay-bill-title" class="text-center btn-title text-[#525252]">Pay Bill</h3>
           </div>
         </div>
 
@@ -125,7 +125,7 @@
         >
           <div>
             <img class="mx-auto" src="./assets/transaction1.png" alt="" />
-            <h3 class="text-center text-[#525252]">Transactions</h3>
+            <h3 id="transactions-title" class="text-center btn-title text-[#525252]">Transactions</h3>
           </div>
         </div>
       </div>
@@ -134,13 +134,14 @@
     <!-- add money section ❗❗❗ -->
     <section
       id="add-money-form"
-      class="forms  max-w-lg mx-auto p-6 bg-[#f4f5f7]"
+      class="forms hidden max-w-lg mx-auto p-6 bg-[#f4f5f7]"
     >
       <h3 class="pb-4 font-semibold text-xl text-[#202020]">Add Money</h3>
       <form class="bg-white p-4 rounded-3xl space-y-4">
         <h4 class="font-medium text-[#525252]">Select A Bank</h4>
         <select
           class="select mt-2 rounded-xl pl-5 w-full bg-[#f4f5f7] border-none py-2"
+          required
         >
           <option class="text-[#f4f5f7]" disabled selected>Select back</option>
           <option>Islamic Bank</option>
@@ -176,7 +177,7 @@
         <div>
           <h4 class="font-medium text-[#525252]">Pin Number</h4>
           <input
-            id="bank-pin-number"
+            id="user-pin-number"
             class="mt-2 rounded-xl pl-5 w-full bg-[#f4f5f7] border-none py-2"
             type="text"
             placeholder="Enter 4 digit pin number"
@@ -193,16 +194,14 @@
     </section>
 
     <!-- cash Out section ❗❗❗ -->
-    <section
-      id="cash-out-form"
-      class="forms  max-w-lg mx-auto p-6 bg-[#f4f5f7]"
-    >
+    <section id="cash-out-form" class="forms hidden max-w-lg mx-auto p-6 bg-[#f4f5f7]">
       <h3 class="pb-4 font-semibold text-xl text-[#202020]">Cash Out</h3>
       <form class="bg-white p-4 rounded-3xl space-y-4">
         <!-- Agent Number -->
         <div>
           <h4 class="font-medium text-[#525252]">Agent Number</h4>
           <input
+            id="cash-out-bank-account"
             class="mt-2 rounded-xl pl-5 w-full bg-[#f4f5f7] border-none py-2"
             type="text"
             placeholder="Enter 11 digit number"
@@ -226,7 +225,7 @@
         <div>
           <h4 class="font-medium text-[#525252]">Pin Number</h4>
           <input
-            id="cash-out-pin-number"
+            id="user-cash-out-pin-number"
             class="mt-2 rounded-xl pl-5 w-full bg-[#f4f5f7] border-none py-2"
             type="text"
             placeholder="Enter 4 digit pin number"
@@ -245,40 +244,155 @@
     <!-- transfer money section ❗❗❗ -->
     <section
       id="transfer-money-form"
-      class="forms  max-w-lg mx-auto p-6 bg-[#f4f5f7]"
+      class="forms hidden max-w-lg mx-auto p-6 bg-[#f4f5f7]"
     >
       <h3 class="pb-4 font-semibold text-xl text-[#202020]">Transfer Money</h3>
+      <form class="bg-white p-4 rounded-3xl space-y-4">
+        <!-- Agent Number -->
+        <div>
+          <h4 class="font-medium text-[#525252]">User Account Number</h4>
+          <input
+            id="transfer-money-bank-account"
+            class="mt-2 rounded-xl pl-5 w-full bg-[#f4f5f7] border-none py-2"
+            type="text"
+            placeholder="Enter 11 digit number"
+            class="input"
+          />
+        </div>
+
+        <!-- Amount  -->
+        <div>
+          <h4 class="font-medium text-[#525252]">Amount</h4>
+          <input
+            id="transfer-money-amount"
+            class="mt-2 rounded-xl pl-5 w-full bg-[#f4f5f7] border-none py-2"
+            type="text"
+            placeholder="Add Amount to withdraw"
+            class="input"
+          />
+        </div>
+
+        <!-- Pin Number -->
+        <div>
+          <h4 class="font-medium text-[#525252]">Pin Number</h4>
+          <input
+            id="transfer-money-pin-number"
+            class="mt-2 rounded-xl pl-5 w-full bg-[#f4f5f7] border-none py-2"
+            type="text"
+            placeholder="Enter 4 digit pin number"
+            class="input"
+          />
+        </div>
+        <button
+          id="send-btn"
+          class="btn bg-[#0874F2] text-[18px] text-white font-bold w-full mt-3 rounded-xl"
+        >
+          Send Now
+        </button>
+      </form>
     </section>
 
     <!-- Get Bonus section ❗❗❗ -->
     <section
       id="get-bonus-form"
-      class="forms  max-w-lg mx-auto p-6 bg-[#f4f5f7]"
+      class="forms hidden max-w-lg mx-auto p-6 bg-[#f4f5f7]"
     >
       <h3 class="pb-4 font-semibold text-xl text-[#202020]">Get Bonus</h3>
+      <form class="bg-white p-4 rounded-3xl space-y-4">
+      
+        <!-- Enter Bonus Coupon -->
+        <div>
+          <h4 class="font-medium text-[#525252]">Enter Bonus Coupon</h4>
+          <input
+            id="user-coupon-code"
+            class="mt-2 rounded-xl pl-5 w-full bg-[#f4f5f7] border-none py-2"
+            type="text"
+            placeholder="Enter your coupon"
+            class="input"
+          />
+        </div>
+        <button
+          id="get-bonus"
+          class="btn bg-[#0874F2] text-[18px] text-white font-bold w-full mt-3 rounded-xl"
+        >
+          Get Bonus
+        </button>
+      </form>
     </section>
 
     <!-- Pay Bill
  section ❗❗❗ -->
-    <section
-      id="pay-bill-form"
-      class="forms  max-w-lg mx-auto p-6 bg-[#f4f5f7]"
-    >
+    <section id="pay-bill-form" class="forms max-w-lg mx-auto p-6 bg-[#f4f5f7]">
       <h3 class="pb-4 font-semibold text-xl text-[#202020]">Pay Bill</h3>
+      <!-- form -->
+       <form class="bg-white p-4 rounded-3xl space-y-4">
+        <h4 class="font-medium text-[#525252]">Select To Pay</h4>
+        <select
+          class="select mt-2 rounded-xl pl-5 w-full bg-[#f4f5f7] border-none py-2"
+          required
+        >
+          <option class="text-[#f4f5f7]" disabled selected>Select back</option>
+          <option>Electricity Bill</option>
+          <option>Gas Bill</option>
+          <option>Internet Bill</option>
+        </select>
+
+        <!-- Biller Account Number -->
+        <div>
+          <h4 class="font-medium text-[#525252]">Biller Account Number</h4>
+          <input
+            id="pay-bill-account-number"
+            class="mt-2 rounded-xl pl-5 w-full bg-[#f4f5f7] border-none py-2"
+            type="text"
+            placeholder="Enter account number"
+            class="input"
+          />
+        </div>
+
+        <!-- Amount to pay -->
+        <div>
+          <h4 class="font-medium text-[#525252]">Amount to Add</h4>
+          <input
+            id="pay-bill-amount"
+            class="mt-2 rounded-xl pl-5 w-full bg-[#f4f5f7] border-none py-2"
+            type="text"
+            placeholder="Add Amount to pay"
+            class="input"
+          />
+        </div>
+
+        <!-- Pin Number -->
+        <div>
+          <h4 class="font-medium text-[#525252]">Pin Number</h4>
+          <input
+            id="pay-bill-pin-number"
+            class="mt-2 rounded-xl pl-5 w-full bg-[#f4f5f7] border-none py-2"
+            type="text"
+            placeholder="Enter 4 digit pin number"
+            class="input"
+          />
+        </div>
+        <button
+          id="pay-bill-btn"
+          class="btn bg-[#0874F2] text-[18px] text-white font-bold w-full mt-3 rounded-xl"
+        >
+          Pay Now
+        </button>
+      </form>
     </section>
 
     <!-- Transactions section ❗❗❗ -->
     <section
       id="transactions-form"
-      class="forms  max-w-lg mx-auto p-6 bg-[#f4f5f7]"
+      class="forms max-w-lg mx-auto p-6 bg-[#f4f5f7]"
     >
       <div class="flex justify-between items-center">
         <h3 class="pb-4 font-semibold text-xl text-[#202020]">Transactions</h3>
         <p class="text-sm text-[#6084a4]">View All</p>
       </div>
-      <div id="transaction-container">
-        
-      </div>
+      <div id="transaction-container"></div>
+
+      <!-- test 🤦‍♀️🤦‍♀️🤦‍♀️🤦‍♀️🤦‍♀️🤦‍♀️ -->
     </section>
 
     <script src="./home.js"></script>
